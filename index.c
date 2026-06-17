@@ -7,7 +7,10 @@
 
 // 속공> 강공> 카운터> 속공
 // 
-char P1Input() {
+int p1upg[32] = {0,};
+int p2upg[32] = {0,};
+
+char Input() {
     char p1turn;
     printf("Player 1 입력  1: 속공 / 2: 강공 / 3: 카운터\n");
     p1turn = _getch();
@@ -44,10 +47,31 @@ void maingame() {
         printf("\n");
     }
 }
+
+void augment(int ply) {
+    int randomN, i=0;
+    int ranset[3]={0,};
+
+    while (ranset[2]==0) {
+        randomN = Ran();
+        if(ply ==1) {
+            if(p1upg[randomN]==1) continue;
+            else p1upg[randomN]=1, ranset[i]=randomN, i++;
+        }
+        else {
+            if(p2upg[randomN]==1) continue;
+            else p2upg[randomN]=1, ranset[i]=randomN, i++;
+        }
+    }
+    printf("player: %d, %d %d %d", ply, ranset[0], ranset[1], ranset[2]);
+
+}
+
 int main(int argc, char const *argv[])
 {
     int menu; printf("메뉴입력"); scanf("%d",&menu);
     if(menu==0) maingame();
+    if(menu==1) augment(1);
 
     return 0;
 }
